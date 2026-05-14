@@ -52,26 +52,15 @@
         <always_on>1</always_on>
         <visualize>1</visualize>
         <update_rate>15</update_rate>
-        <plugin name="camera_plugin" filename="libgazebo_ros_openni_kinect.so">
-          <baseline>0.05</baseline>
-          <alwaysOn>true</alwaysOn>
-          <robotNamespace>/d435i</robotNamespace>
-          <updateRate>0.0</updateRate>
-          <cameraName>depth</cameraName>
-          <imageTopicName>rgb_image_raw</imageTopicName>
-          <cameraInfoTopicName>rgb_camera_info</cameraInfoTopicName>
-          <depthImageTopicName>image_raw</depthImageTopicName>
-          <depthImageCameraInfoTopicName>camera_info</depthImageCameraInfoTopicName>
-          <pointCloudTopicName>pointcloud</pointCloudTopicName>
-          <frameName>depth_camera_link</frameName>
-          <pointCloudCutoff>0.11</pointCloudCutoff>
-          <pointCloudCutoffMax>20.0</pointCloudCutoffMax>
-          <distortionK1>0</distortionK1>
-          <distortionK2>0</distortionK2>
-          <distortionK3>0</distortionK3>
-          <distortionT1>0</distortionT1>
-          <distortionT2>0</distortionT2>
-          <hackBaseline>0.05</hackBaseline>
+        <plugin name="camera_plugin" filename="libgazebo_ros_camera.so">
+          <ros>
+            <namespace>/d435i</namespace>
+          </ros>
+          <camera_name>depth</camera_name>
+          <frame_name>depth_camera_link</frame_name>
+          <min_depth>0.11</min_depth>
+          <max_depth>20.0</max_depth>
+          <hack_baseline>0.05</hack_baseline>
         </plugin>
       </sensor>
 
@@ -115,24 +104,13 @@
         <always_on>1</always_on>
         <visualize>1</visualize>
         <update_rate>15.0</update_rate>
-        <plugin name="stereo_camera_controller" filename="libgazebo_ros_multicamera.so">
-          <alwaysOn>true</alwaysOn>
-          <updateRate>0.0</updateRate>
-          <robotNamespace>/d435i</robotNamespace>
-          <cameraName>stereo_ir</cameraName>
-          <imageTopicName>image_raw</imageTopicName>
-          <cameraInfoTopicName>camera_info</cameraInfoTopicName>
-          <frameName>stereo_camera_link</frameName>
-          <CxPrime>0.0</CxPrime>
-          <Cx>0.0</Cx>
-          <Cy>0.0</Cy>
-          <focalLength>0.0</focalLength>
-          <distortionK1>0.0</distortionK1>
-          <distortionK2>0.0</distortionK2>
-          <distortionK3>0.0</distortionK3>
-          <distortionT1>0.0</distortionT1>
-          <distortionT2>0.0</distortionT2>
-          <hackBaseline>0.05</hackBaseline>
+        <plugin name="stereo_camera_controller" filename="libgazebo_ros_camera.so">
+          <ros>
+            <namespace>/d435i</namespace>
+          </ros>
+          <camera_name>stereo_ir</camera_name>
+          <frame_name>stereo_camera_link</frame_name>
+          <hack_baseline>0.05</hack_baseline>
         </plugin>
       </sensor>
 
